@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="LOCOS Y ASOCIADOS CDN — tu espacio creativo en la nube.">
+  <title>LOCOS & ASOCIADOS CDN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="LOCOS Y ASOCIADOS CDN inicio">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span class="brand-copy">LOCOS <i>&</i> ASOCIADOS<small>CREATIVE CLOUD / CDN</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación">
+      <a href="#features">Características</a>
+      <a href="#access">Mi espacio</a>
+    </nav>
+    <a class="top-cta" href="#access">Entrar <span>↗</span></a>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill"><span class="live-dot"></span> TU UNIVERSO DIGITAL</div>
+        <h1>Tus archivos.<br><span>Tu propio universo.</span></h1>
+        <p class="hero-description">Un espacio para guardar, compartir y organizar tus imágenes, GIFs y vídeos. Todo en un solo lugar, con tu propio perfil.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#access">Crear mi cuenta <span>✦</span></a>
+          <a class="text-link" href="#features">Explorar funciones <span>↓</span></a>
+        </div>
+        <div class="hero-note"><span class="mini-avatars"><b>L</b><b>A</b><b>✦</b></span><span>Un espacio hecho para tus proyectos creativos</span></div>
+      </div>
+
+      <div class="hero-art" aria-label="Ilustración decorativa de una nube digital">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-card float-card-top"><span class="file-icon purple">✧</span><span><b>your-space.gif</b><small>GIF · READY TO SHARE</small></span><i>↗</i></div>
+        <div class="cloud-planet">
+          <div class="planet-glow"></div>
+          <div class="planet-core"><div class="planet-face"><span></span><span></span><i></i></div></div>
+          <div class="planet-ring"></div>
+          <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">·</span>
+        </div>
+        <div class="float-card float-card-bottom"><span class="file-icon green">▧</span><span><b>cloud-storage</b><small>YOUR FILES, YOUR RULES</small></span><span class="check">✓</span></div>
+        <div class="art-caption">A LITTLE SPACE <span>FOR BIG IDEAS</span></div>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="features">
+      <article class="feature"><div class="feature-icon icon-purple">▧</div><div><h3>Tu biblioteca</h3><p>Imágenes, GIFs y vídeos organizados.</p></div></article>
+      <article class="feature"><div class="feature-icon icon-green">✧</div><div><h3>Tu perfil</h3><p>Un espacio con tu nombre y personalidad.</p></div></article>
+      <article class="feature"><div class="feature-icon icon-blue">⌘</div><div><h3>Tus proyectos</h3><p>Preparado para conectar tus propias apps.</p></div></article>
+    </section>
+
+    <section class="access-section" id="access">
+      <div class="section-heading">
+        <div><p class="eyebrow">WELCOME TO YOUR CLOUD</p><h2>Tu espacio <span>empieza aquí.</span></h2></div>
+        <p>Entra a tu cuenta o crea una nueva.<br><span>Tu próximo proyecto te espera.</span></p>
+      </div>
+
+      <div class="auth-layout">
+        <div class="auth-tabs" role="tablist" aria-label="Acceso a cuenta">
+          <button class="tab active" type="button" data-tab="register" role="tab" aria-selected="true">Crear cuenta</button>
+          <button class="tab" type="button" data-tab="login" role="tab" aria-selected="false">Iniciar sesión</button>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-decoration"><span class="deco-star">✦</span><span class="deco-circle"></span><span class="deco-cross">＋</span></div>
+          <form id="registerForm" class="auth-form active-form">
+            <div class="form-heading"><span class="form-kicker">LET'S GET STARTED</span><h3>Crea tu cuenta <span>✧</span></h3><p>Solo necesitas unos datos para comenzar.</p></div>
+            <label>Nombre de usuario<input name="username" minlength="3" maxlength="24" autocomplete="username" required placeholder="ej. damian_js"></label>
+            <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+            <label>Contraseña<input name="password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required placeholder="Mínimo 10 caracteres"></label>
+            <button class="button button-primary submit-button" type="submit">Crear mi cuenta <span>↗</span></button>
+            <p class="form-message" id="registerMessage" aria-live="polite"></p>
+            <p class="form-footnote">Al crear una cuenta, aceptas usar el servicio de forma responsable.</p>
+          </form>
+
+          <form id="loginForm" class="auth-form" hidden>
+            <div class="form-heading"><span class="form-kicker">NICE TO SEE YOU AGAIN</span><h3>Qué bueno verte <span>♡</span></h3><p>Inicia sesión para volver a tu espacio.</p></div>
+            <label>Correo electrónico<input name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+            <label>Contraseña<input name="password" type="password" autocomplete="current-password" required placeholder="Tu contraseña"></label>
+            <button class="button button-primary submit-button" type="submit">Entrar a mi cuenta <span>↗</span></button>
+            <p class="form-message" id="loginMessage" aria-live="polite"></p>
+            <p class="form-footnote">¿Todavía no tienes cuenta? Usa la pestaña “Crear cuenta”.</p>
+          </form>
+        </div>
+        <div class="auth-side">
+          <div class="side-orb"><span>✦</span><i>♡</i></div>
+          <p class="eyebrow">YOUR DIGITAL CORNER</p>
+          <h3>Un lugar para<br><span>crear y compartir.</span></h3>
+          <p>Guarda tus recursos favoritos y tenlos listos para tus proyectos.</p>
+          <div class="side-tags"><span>✧ IMAGES</span><span>▣ GIFS</span><span>▷ VIDEOS</span></div>
+        </div>
+      </div>
+
+      <section class="account-card" id="accountPanel" hidden>
+        <div class="account-top"><div><p class="eyebrow">YOUR PERSONAL SPACE</p><h2>¡Hola, <span id="displayName"></span>!</h2></div><button class="logout-button" id="logoutButton" type="button">Cerrar sesión ↗</button></div>
+        <p class="account-email" id="accountEmail"></p><p id="accountBio" class="account-bio"></p>
+        <form id="profileForm" class="profile-form">
+          <label>Nombre visible<input name="display_name" maxlength="60" required></label>
+          <label>Descripción<input name="bio" maxlength="240" placeholder="Cuéntanos algo sobre ti"></label>
+          <button class="button button-primary" type="submit">Guardar perfil</button>
+        </form>
+        <div class="upload-area"><div><p class="eyebrow">ADD TO YOUR CLOUD</p><h3>Sube un archivo</h3><p>Imágenes, GIFs o vídeos compatibles.</p></div>
+          <form id="uploadForm"><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required><button class="button button-primary" type="submit">Subir archivo ↗</button></form>
+          <p class="form-message" id="uploadMessage" aria-live="polite"></p><div id="uploadedResult"></div>
+        </div>
+        <section class="api-keys-area" aria-labelledby="apiKeysTitle">
+          <div class="api-heading">
+            <div><p class="eyebrow">CONNECT YOUR PROJECTS</p><h3 id="apiKeysTitle">Tus API Keys <span>⌘</span></h3>
+              <p>Genera una llave para que tus bots o aplicaciones suban archivos directamente a tu cuenta.</p></div>
+          </div>
+          <form id="apiKeyForm" class="api-key-form">
+            <label>Nombre del proyecto<input name="name" maxlength="60" placeholder="Ej. MASTER-CLOVER" required></label>
+            <button class="button button-primary" type="submit">Crear nueva key ✦</button>
+          </form>
+          <p class="form-message" id="apiKeyMessage" aria-live="polite"></p>
+          <div id="newApiKey" class="new-api-key" hidden>
+            <strong>Tu llave nueva — cópiala ahora</strong>
+            <p>Por seguridad, la llave completa solo se muestra una vez.</p>
+            <code id="newApiKeyValue"></code>
+            <button class="copy-key-button" id="copyApiKey" type="button">Copiar API Key</button>
+          </div>
+          <div id="apiKeyList" class="api-key-list"><p class="empty-keys">Todavía no tienes API Keys.</p></div>
+          <div class="api-help">
+            <strong>Cómo usarla desde un bot</strong>
+            <p>Envía un archivo a <code>POST /api/upload</code> con el encabezado <code>Authorization: Bearer TU_API_KEY</code> y el archivo en el campo <code>file</code>.</p>
+            <p class="api-warning">No pongas esta llave en páginas públicas ni la compartas. Si se filtra, revócala y crea otra.</p>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-copy">LOCOS <i>&</i> ASOCIADOS<small>CREATIVE CLOUD / CDN</small></span></a><span>MADE FOR YOUR CREATIVE SIDE <b>✦</b></span><span>© LOCOS Y ASOCIADOS CDN</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
